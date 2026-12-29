@@ -1,322 +1,153 @@
-# STM32F103 / STM32F407 分层嵌入式框架
+# RM 2027 电控考核 · 任务 01 Frameworks
 
-这是一个使用 C 语言编写的 STM32 裸机分层框架，面向 RoboMaster 电控考核的任务 01 Frameworks。
+> 更新：2026-12-29 ｜ 状态：任务 01 框架主体完成；F1 完整，F4 最小移植代码和编译完成，实体 C 板上板验证因当前没有 C 板暂缓；文档、host 测试、CRC 和本地 Git 记录已完成；GitHub 远程推送未完成。
 
-工程包含两块目标板：
+目标：只做任务 01（Frameworks），任务 02 暂不启动。
 
-- **STM32F103C8T6（F1）**：完整的外设、模块和应用层。
-- **STM32F407IGH6（大疆 C 板，F4）**：最小移植验证，跑通串口日志和 1ms 定时器。
+## 目标板
 
-## 当前状态
+- **STM32F103C8T6（F1）**：完整外设、模块和应用层。
+- **RoboMaster 开发板 C 型（STM32F407IGH6，F4）**：最小移植验证，USART6 日志 + TIM6 1ms。
 
-已经完成：
+两块板是 F1 → F4 跨系列移植，不是同系列换型号。
 
-```text
-Application / Module / BSP / Port 分层
-Application 和 Module 不直接调用 HAL
-UART / CAN / I2C / SPI 外设封装
-每个外设至少两种工作方式
-统一 BSP 错误码
-统一日志接口
-初始化失败、通信错误、数据校验失败返回值
-F1 完整工程
-F4 最小移植工程
-F1/F4 驱动分目录
-host 单元测试
-CRC-16/CCITT-FALSE 数据校验
-Keil STM32F4xx DFP 2.17.1 安装
-```
+## 推进顺序
 
-目前暂缓：
+1. F1：时钟 → 1ms tick → UART 日志 → 统一错误码和日志；
+2. F1：补齐 CAN、I2C、SPI、模块和应用层；
+3. F4：UART + 一个定时器最小移植；
+4. host 测试、CRC-16、驱动分目录、文档和 Git 记录；
+5. F4 实体 C 板上板验证——当前没有 C 板，暂缓。
 
-```text
-F4 实体 C 板上板验证——当前没有 C 板，暂不上板
-GitHub 远程仓库推送——还没有配置远程地址
-```
+## 当前进度（更新至 2026-12-29）
 
-F4 目前只验证到：
+- **F1 CubeMX 工程**：`MDK-ARM/stm32MyFramework.uvprojx`
+  - HSE 8MHz → SYSCLK 72MHz；
+  - USART1 PA9/PA10 115200，用于日志；
+  - USART2 PA2/PA3 中断接收，用于灰度；
+  - TIM3 1ms；
+  - TIM2 18kHz PWM，TIM4 编码器；
+  - I2C2 OLED；
+  - CAN1 1Mbps；
+  - SPI1 4.5MHz，PA4 软件片选。
+- **F1 BSP**：UART、CAN、I2C、SPI、PWM、编码器、GPIO、tick 已完成。
+  - UART：阻塞 + 中断；
+  - CAN：阻塞 + 中断；
+  - I2C：阻塞 + 中断；
+  - SPI：阻塞 + DMA。
+- **F1 模块**：`mod_motor`、`mod_encoder`、`mod_oled`、`mod_gray`。
+- **F1 应用**：`app_init`、`app_loop`、控制、通信、显示、健康检查；有 IDLE/RUN/FAULT 状态。
+- **统一错误码和日志**：`bsp_err`、`bsp_log`，初始化失败、通信错误、灰度格式错误和 200ms 超时都有返回值。
+- **CRC-16**：`bsp_check`，CRC-16/CCITT-FALSE；CAN 遥测分 0x100 状态帧和 0x101 CRC 帧。
+- **host 测试**：`tests/host`，30 项检查通过。
+- **F4 工程**：`examples/f407_cboard_min`
+  - C 板 HSE 12MHz → SYSCLK 168MHz；
+  - USART6 PG14/PG9，115200；
+  - TIM6 1ms；
+  - 已实现 `bsp_uart_f4.c`、`bsp_tick_f4.c`；
+  - Keil 编译 0 Error / 0 Warning。
+- **F4 Keil 依赖**：已安装 `STM32F4xx_DFP 2.17.1`。
+- **F4 上板**：当前没有 C 板，暂不上电验证；不能标记为“实际跑通”。
+- **文档**：`docs/` 已补齐架构、接口、移植、测试、硬件、决策、自检、提交检查。
+- **AI 使用记录**：`ai-sessions/` 按阶段记录。
+- **Git**：本地仓库已建立并有提交历史；GitHub 远程仓库还未配置。
 
-```text
-Keil 编译 0 Error / 0 Warning
-```
-
-还需要在 C 板上实际看到：
-
-```text
-[BOOT] boot f407
-[TICK] tick
-```
-
-## 目标板参数
-
-### F1：STM32F103C8T6
-
-```text
-SYSCLK: 72 MHz
-USART1: PA9 / PA10，115200
-USART2: 中断接收
-TIM3: 1 ms tick
-TIM2: 18 kHz PWM
-TIM4: 编码器接口
-I2C2: OLED
-CAN1: 1 Mbps
-SPI1: 4.5 MHz，PA4 软件片选
-```
-
-### F4：STM32F407IGH6 C 板
-
-```text
-HSE: 12 MHz
-SYSCLK: 168 MHz
-USART6: PG14 / PG9，115200，日志串口
-TIM6: 1 ms tick
-```
-
-F4 工程目前只包含最小 BSP：
-
-```text
-bsp/port/stm32f4xx/bsp_uart_f4.c
-bsp/port/stm32f4xx/bsp_tick_f4.c
-```
-
-## 目录结构
-
-```text
-application/            应用层：初始化、主循环、控制、通信、显示、健康检查
-module/                 设备模块：电机、编码器、OLED、灰度
-bsp/inc/                硬件无关的 BSP 接口声明
-bsp/common/             错误码、日志、CRC 等公共代码
-bsp/port/stm32f1xx/     F1 驱动实现
-bsp/port/stm32f4xx/     F4 驱动实现
-Core/                   F1 CubeMX 生成代码
-Drivers/                F1 HAL/CMSIS
-MDK-ARM/                F1 Keil 工程
-examples/f407_cboard_min/ F4 最小移植工程
-tests/host/             主机端单元测试
-docs/                   开发文档
-ai-sessions/            AI 使用过程概述
-```
-
-## 分层关系
+## 架构
 
 ```text
 Application
     ↓
 Module
     ↓
-BSP Interface
+BSP Interface / Common
     ↓
-BSP Driver / Port
+BSP Port: stm32f1xx / stm32f4xx
     ↓
 HAL / CubeMX
 ```
 
-当前满足：
+当前检查：
 
 ```text
-Application 和 Module 中不出现 HAL_ 或 __HAL_ 调用
-硬件相关实现在 bsp/port/<mcu> 中
+Application 和 Module 中没有 HAL_ / __HAL_ 调用
+F1/F4 驱动分别位于 bsp/port/stm32f1xx 和 bsp/port/stm32f4xx
 ```
 
-## 外设与工作方式
+架构图见 [docs/architecture.svg](docs/architecture.svg)。
 
-| 外设 | 方式 |
-|---|---|
-| USART1 | 阻塞发送 |
-| USART2 | 中断接收环形缓冲 |
-| CAN1 | 阻塞发送 + 中断接收队列 |
-| I2C2 | 阻塞 + 中断 |
-| SPI1 | 阻塞 + DMA |
-| PWM | TIM2 |
-| 编码器 | TIM4 |
-| 定时器 | TIM3，F1 1ms |
-| 定时器 | TIM6，F4 1ms |
-
-更详细的适用场景见 [docs/interfaces.md](docs/interfaces.md)。
-
-## 统一错误与日志
-
-错误码在：
+## 目录结构
 
 ```text
-bsp/common/inc/bsp_err.h
+application/             应用层
+module/                  设备模块
+bsp/inc/                 BSP 接口声明
+bsp/common/              错误码、日志、CRC
+bsp/port/stm32f1xx/      F1 驱动
+bsp/port/stm32f4xx/      F4 驱动
+Core/Drivers/MDK-ARM/    F1 CubeMX 和 Keil 工程
+examples/f407_cboard_min/ F4 最小移植工程
+tests/host/              PC 端 host 测试
+docs/                    开发文档
+ai-sessions/             AI 使用过程记录
 ```
 
-主要错误码：
+## 文档
 
-```text
-BSP_OK
-BSP_ERR_PARAM
-BSP_ERR_NOT_INIT
-BSP_ERR_TIMEOUT
-BSP_ERR_BUSY
-BSP_ERR_IO
-BSP_ERR_DATA
-BSP_ERR_EMPTY
-BSP_ERR_FULL
-BSP_ERR_UNSUPPORTED
-```
+- [docs/README.md](docs/README.md)：文档索引和考核要求对照
+- [docs/architecture.md](docs/architecture.md)：架构、启动、并发、错误模型
+- [docs/interfaces.md](docs/interfaces.md)：接口与适用场景
+- [docs/porting.md](docs/porting.md)：F1/F4 移植步骤
+- [docs/testing.md](docs/testing.md)：构建、host 测试、F4 验证清单
+- [docs/hardware.md](docs/hardware.md)：引脚和接线
+- [docs/decisions.md](docs/decisions.md)：架构决策
+- [docs/code-review.md](docs/code-review.md)：代码自检
+- [docs/submission.md](docs/submission.md)：提交检查表
+- [ai-sessions/README.md](ai-sessions/README.md)：AI 使用过程概述
 
-日志接口：
+## 验证
 
-```text
-bsp/common/inc/bsp_log.h
-```
-
-使用：
-
-```c
-BSP_LOG_ERROR("APP", err);
-```
-
-日志通过 USART1 / F4 USART6 输出。
-
-## F1 构建
-
-打开：
-
-```text
-MDK-ARM/stm32MyFramework.uvprojx
-```
-
-目标：
-
-```text
-stm32MyFramework
-```
-
-编译结果：
-
-```text
-0 Error(s)
-0 Warning(s)
-```
-
-## F4 构建
-
-打开：
-
-```text
-examples/f407_cboard_min/MDK-ARM/f407_cboard_min.uvprojx
-```
-
-目标：
-
-```text
-f407_cboard_min
-```
-
-编译结果：
-
-```text
-0 Error(s)
-0 Warning(s)
-```
-
-构建前需要安装：
-
-```text
-ARM Compiler 6.22
-STM32F4xx_DFP 2.17.1
-```
-
-## F4 上板验证
-
-连接：
-
-```text
-C 板 UART1 TX = PG14 → USB-TTL RX
-C 板 UART1 RX = PG9  → USB-TTL TX
-GND 共地
-```
-
-串口设置：
-
-```text
-115200 8N1
-```
-
-预期输出：
-
-```text
-[BOOT] boot f407
-[TICK] tick
-[TICK] tick
-```
-
-F4 的 SWD 下载需要 ST-Link 或 DAPLink，C 板的 USB 口不是调试器。
-
-## host 测试
-
-运行：
+### host 测试
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File D:\stm32MyFramework\tests\host\build.ps1
 ```
 
-当前结果：
+结果：
 
 ```text
 checks=30 failures=0
 ```
 
-测试覆盖：
+### 构建
+
+F1：
 
 ```text
-bsp_err
-bsp_check CRC-16
-bsp_log
-mod_gray 帧解析
-mod_gray 位置计算
-mod_gray 超时
-mod_gray 错误帧
+0 Error(s)
+0 Warning(s)
 ```
 
-## CRC-16
-
-公共接口：
-
-```c
-uint16_t bsp_check_crc16(const uint8_t *data, uint16_t len);
-bsp_err_t bsp_check_crc16_verify(const uint8_t *data,
-                                 uint16_t len,
-                                 uint16_t expected);
-```
-
-应用层 CAN 遥测现在分两帧：
+F4：
 
 ```text
-0x100：8 字节状态数据
-0x101：0x100 数据的 CRC-16
+0 Error(s)
+0 Warning(s)
 ```
-
-## 文档
-
-- [docs/README.md](docs/README.md)：文档索引与考核要求对照
-- [docs/architecture.md](docs/architecture.md)：架构、启动、并发、错误模型
-- [docs/interfaces.md](docs/interfaces.md)：接口与适用场景
-- [docs/porting.md](docs/porting.md)：F1/F4 移植步骤
-- [docs/testing.md](docs/testing.md)：构建、host 测试、F4 上板验证
-- [docs/hardware.md](docs/hardware.md)：引脚和接线
-- [docs/decisions.md](docs/decisions.md)：架构决策
-- [docs/code-review.md](docs/code-review.md)：代码自检
-- [docs/submission.md](docs/submission.md)：提交检查表
-
-## AI 使用记录
-
-见 [ai-sessions/README.md](ai-sessions/README.md)。
 
 ## 已知限制
 
-```text
-F4 因当前没有 C 板，实体上板验证暂缓；代码和编译已完成
-F4 只实现 UART6 + TIM6 最小驱动
-F4 没有实现 CAN/I2C/SPI/UART2
-F1 USART1 当前以阻塞发送为主，USART2 为中断接收
-F1 没有 UART DMA
-F1 的 CRC 已用于 CAN 遥测，灰度协议本身不带 CRC
-```
+- **F4 实体 C 板没有上电验证**：代码和编译完成，但当前不能写成“串口和 TIM6 已跑通”；
+- F4 只实现 USART6 + TIM6，没有实现 F4 CAN/I2C/SPI/UART2；
+- F1 的 UART 没有 DMA；
+- 灰度传感器协议本身没有 CRC 字节；
+- GitHub 远程仓库还没有推送；
+- 任务 02 没有启动。
 
-## 说明
+## 代码基础说明
 
-项目不使用 FreeRTOS，当前为裸机时间片调度。
+当前设备模块和基础车控参考了自己前期的 E2025 灰度车代码，并重新整理为 BSP/Module/Application 分层；CAN/I2C/SPI BSP、统一错误码、日志、CRC、host 测试和 F4 最小移植是本次框架阶段新增或重构的内容。
+
+## 参考
+
+- 对照的公开仓库：<https://github.com/Noble3339/new-electrical-exam>
+- 自己前期 E2025 灰度车工程：`D:\deepseek-harness\default-workspace\e2025_gray_car`
