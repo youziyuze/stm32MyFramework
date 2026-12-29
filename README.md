@@ -19,7 +19,30 @@
 4. host 测试、CRC-16、驱动分目录、文档和 Git 记录；
 5. F4 实体 C 板上板验证——当前没有 C 板，暂缓。
 
+## 起点进度（开始整理这个框架时）
+
+起点是自己前期的 STM32F103C8T6 灰度车工程：
+
+```text
+已有：
+F1 CubeMX 工程
+电机 / 编码器 / OLED / 灰度模块
+UART / CAN / I2C / SPI / PWM / 编码器 / GPIO / tick 的 F1 基础 BSP
+基础 Application 调度和控制
+
+当时还没有：
+统一 bsp_err_t 错误码
+统一 bsp_log 日志
+F4 最小移植工程
+host 单元测试
+CRC-16 通用校验
+完整的架构 / 移植 / 测试文档
+Git 提交记录
+```
+
 ## 当前进度（更新至 2026-12-29）
+
+本次从起点开始，已经完成代码重构、错误处理、host 测试、CRC、F4 最小移植、文档和本地 Git 记录。
 
 - **F1 CubeMX 工程**：`MDK-ARM/stm32MyFramework.uvprojx`
   - HSE 8MHz → SYSCLK 72MHz；
