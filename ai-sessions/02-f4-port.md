@@ -70,7 +70,7 @@ F4 日志：
 ```text
 F4 Keil 构建：0 Error / 0 Warning
 F4 工程 PackID：Keil.STM32F4xx_DFP.2.17.1
-F4 实体板：待验证
+F4 实体板：暂缓（当前无 C 板，未上电验证）
 ```
 
 ## 遇到的问题

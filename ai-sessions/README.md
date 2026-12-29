@@ -24,7 +24,7 @@ AI 负责辅助设计、代码整理、错误排查和文档生成
 F1 构建：0 Error / 0 Warning
 F4 构建：0 Error / 0 Warning
 host 测试：checks=30 failures=0
-F4 实体板：待上电验证
+F4 实体板：暂缓（当前无 C 板，未上电验证）
 ```
 
 ## 说明

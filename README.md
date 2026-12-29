@@ -27,12 +27,11 @@ CRC-16/CCITT-FALSE 数据校验
 Keil STM32F4xx DFP 2.17.1 安装
 ```
 
-还需要完成：
+目前暂缓：
 
 ```text
-F4 实体 C 板上板验证串口和 TIM6
-GitHub 远程仓库推送
-可能需要的 Word 版完整文档整理
+F4 实体 C 板上板验证——当前没有 C 板，暂不上板
+GitHub 远程仓库推送——还没有配置远程地址
 ```
 
 F4 目前只验证到：
@@ -310,7 +309,7 @@ bsp_err_t bsp_check_crc16_verify(const uint8_t *data,
 ## 已知限制
 
 ```text
-F4 还没有实体上板验证
+F4 因当前没有 C 板，实体上板验证暂缓；代码和编译已完成
 F4 只实现 UART6 + TIM6 最小驱动
 F4 没有实现 CAN/I2C/SPI/UART2
 F1 USART1 当前以阻塞发送为主，USART2 为中断接收
