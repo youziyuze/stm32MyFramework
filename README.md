@@ -1,6 +1,6 @@
 # RM 2027 电控考核 · 任务 01 Frameworks
 
-> 更新：2026-12-29 ｜ 状态：任务 01 框架主体完成；F1 完整，F4 最小移植代码和编译完成，实体 C 板上板验证因当前没有 C 板暂缓；文档、host 测试、CRC 和本地 Git 记录已完成；GitHub 远程推送未完成。
+> 更新：2026-12-29 ｜ 状态：任务 01 框架主体完成；F1 完整，F4 最小移植代码和编译完成，实体 C 板上板验证因当前没有 C 板暂缓；文档、host 测试、CRC 和 Git 记录已完成；GitHub 公开仓库：https://github.com/youziyuze/stm32MyFramework。
 
 目标：只做任务 01（Frameworks），任务 02 暂不启动。
 
@@ -73,7 +73,7 @@ Git 提交记录
 - **F4 上板**：当前没有 C 板，暂不上电验证；不能标记为“实际跑通”。
 - **文档**：`docs/` 已补齐架构、接口、移植、测试、硬件、决策、自检、提交检查。
 - **AI 使用记录**：`ai-sessions/` 按阶段记录。
-- **Git**：本地仓库已建立并有提交历史；GitHub 远程仓库还未配置。
+- **Git**：公开仓库已建立并推送：<https://github.com/youziyuze/stm32MyFramework>
 
 ## 架构
 
@@ -163,7 +163,6 @@ F4：
 - F4 只实现 USART6 + TIM6，没有实现 F4 CAN/I2C/SPI/UART2；
 - F1 的 UART 没有 DMA；
 - 灰度传感器协议本身没有 CRC 字节；
-- GitHub 远程仓库还没有推送；
 - 任务 02 没有启动。
 
 ## 代码基础说明

@@ -59,12 +59,12 @@ F4 实体板验证因当前没有 C 板暂缓；代码和编译完成，但不�
 ```text
 [x] 本地 Git 仓库
 [x] .gitignore
-[ ] GitHub 远程仓库
-[ ] 推送到 GitHub
-[ ] 保留完整提交历史
+[x] GitHub 远程仓库
+[x] 推送到 GitHub
+[x] 保留完整提交历史
 ```
 
-GitHub 远程仓库地址没有提供，因此目前只完成本地仓库和本地提交。
+GitHub 公开仓库：<https://github.com/youziyuze/stm32MyFramework>
 
 ## 2. 提交前还需要做
 
@@ -85,14 +85,17 @@ GitHub 远程仓库地址没有提供，因此目前只完成本地仓库和本�
    ```
 5. 更新 `docs/testing.md` 和本清单。
 
-### 2.2 推送 GitHub
+### 2.2 GitHub
 
-在 GitHub 创建仓库后：
+已创建公开仓库并推送：
+
+<https://github.com/youziyuze/stm32MyFramework>
+
+后续如有更新：
 
 ```powershell
 cd D:\stm32MyFramework
-git remote add origin <你的仓库地址>
-git push -u origin main
+git push origin main
 ```
 
 推送后记录：
@@ -157,7 +160,7 @@ tests/host/*.exe
 host 测试通过
 F4 编译通过
 F4 实体板上电验证暂缓（当前无 C 板）
-GitHub 推送未完成
+GitHub 已推送
 ```
 
-如果按“必须实际跑通另一块板”的严格标准，F4 上板验证暂缓意味着该项只能算代码和编译完成，不能算最终验收完成。GitHub 推送完成后再进行提交。
+如果按“必须实际跑通另一块板”的严格标准，F4 上板验证暂缓意味着该项只能算代码和编译完成，不能算最终验收完成。
