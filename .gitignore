@@ -1,0 +1,49 @@
+# Keil MDK / MDK-ARM
+*.uvguix.*
+*.uvoptx
+*.bak
+*.dep
+*.iex
+*.lst
+*.crf
+*.o
+*.d
+*.axf
+*.hex
+*.bin
+*.map
+*.lnp
+*.sct
+*.htm
+*.scvd
+*.tra
+JLinkLog.txt
+JLinkSettings.ini
+
+# Keil build output directories
+MDK-ARM/stm32MyFramework/
+examples/f407_cboard_min/MDK-ARM/f407_cboard_min/
+Objects/
+Listings/
+DebugConfig/
+RTE/
+EventRecorderStub.scvd
+
+# STM32CubeMX
+*.ioc.bak
+
+# Host/test executables
+*.exe
+*.dll
+tests/host/framework_tests.exe
+
+# Local editor/temporary files
+*.tmp
+*.log
+.vscode/
+.idea/
+*.swp
+Thumbs.db
+desktop.ini
+.DS_Store
+_scratch/
