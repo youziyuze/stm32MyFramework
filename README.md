@@ -149,5 +149,4 @@ F4：
 
 ## 参考
 
-- 对照的公开仓库：<https://github.com/Noble3339/new-electrical-exam>
 - 自己前期 E2025 灰度车工程：`D:\deepseek-harness\default-workspace\e2025_gray_car`
