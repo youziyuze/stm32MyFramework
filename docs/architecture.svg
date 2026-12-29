@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="720" viewBox="0 0 920 720">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#4b5563"/>
+    </marker>
+    <style>
+      .box { rx: 12; ry: 12; stroke-width: 2; }
+      .app { fill: #dbeafe; stroke: #2563eb; }
+      .mod { fill: #dcfce7; stroke: #16a34a; }
+      .iface { fill: #fef3c7; stroke: #d97706; }
+      .drv { fill: #ede9fe; stroke: #7c3aed; }
+      .hal { fill: #f3f4f6; stroke: #4b5563; }
+      .test { fill: #fce7f3; stroke: #db2777; }
+      .title { font-family: "Microsoft YaHei", Arial, sans-serif; font-size: 24px; font-weight: bold; fill: #111827; }
+      .layer { font-family: "Microsoft YaHei", Arial, sans-serif; font-size: 18px; font-weight: bold; fill: #111827; }
+      .small { font-family: "Microsoft YaHei", Arial, sans-serif; font-size: 14px; fill: #374151; }
+      .arrow { stroke: #4b5563; stroke-width: 2.5; fill: none; marker-end: url(#arrow); }
+    </style>
+  </defs>
+
+  <rect width="920" height="720" fill="#ffffff"/>
+  <text x="460" y="36" text-anchor="middle" class="title">STM32F103 / F407 分层框架</text>
+
+  <rect x="300" y="60" width="320" height="62" class="box app"/>
+  <text x="460" y="88" text-anchor="middle" class="layer">Application</text>
+  <text x="460" y="108" text-anchor="middle" class="small">app_init / app_loop / control / comm / display / health</text>
+
+  <rect x="300" y="160" width="320" height="62" class="box mod"/>
+  <text x="460" y="188" text-anchor="middle" class="layer">Module</text>
+  <text x="460" y="208" text-anchor="middle" class="small">motor / encoder / OLED / gray</text>
+
+  <rect x="300" y="260" width="320" height="70" class="box iface"/>
+  <text x="460" y="288" text-anchor="middle" class="layer">BSP Interface / Common</text>
+  <text x="460" y="310" text-anchor="middle" class="small">bsp_err / bsp_log / bsp_check / bsp_uart / bsp_can / ...</text>
+
+  <rect x="120" y="380" width="300" height="74" class="box drv"/>
+  <text x="270" y="410" text-anchor="middle" class="layer">BSP Port: stm32f1xx</text>
+  <text x="270" y="433" text-anchor="middle" class="small">UART / CAN / I2C / SPI / TIM / GPIO</text>
+
+  <rect x="500" y="380" width="300" height="74" class="box drv"/>
+  <text x="650" y="410" text-anchor="middle" class="layer">BSP Port: stm32f4xx</text>
+  <text x="650" y="433" text-anchor="middle" class="small">USART6 / TIM6（最小移植）</text>
+
+  <rect x="300" y="510" width="320" height="66" class="box hal"/>
+  <text x="460" y="538" text-anchor="middle" class="layer">HAL / CubeMX</text>
+  <text x="460" y="559" text-anchor="middle" class="small">时钟 / 外设 / 中断 / 启动文件</text>
+
+  <rect x="40" y="380" width="55" height="74" class="box test"/>
+  <text x="67" y="410" text-anchor="middle" class="small">tests</text>
+  <text x="67" y="430" text-anchor="middle" class="small">host</text>
+
+  <line x1="460" y1="122" x2="460" y2="158" class="arrow"/>
+  <line x1="460" y1="222" x2="460" y2="258" class="arrow"/>
+  <line x1="420" y1="330" x2="300" y2="378" class="arrow"/>
+  <line x1="500" y1="330" x2="620" y2="378" class="arrow"/>
+  <line x1="270" y1="454" x2="350" y2="508" class="arrow"/>
+  <line x1="650" y1="454" x2="570" y2="508" class="arrow"/>
+  <line x1="95" y1="417" x2="118" y2="417" class="arrow"/>
+
+  <text x="460" y="620" text-anchor="middle" class="small">依赖方向：上层 → 下层；Application / Module 不直接调用 HAL</text>
+  <text x="460" y="646" text-anchor="middle" class="small">F1：完整外设 + 模块 + 应用；F4：USART6 + TIM6 最小移植</text>
+  <text x="460" y="672" text-anchor="middle" class="small">公共错误码 / 日志 / CRC 位于 bsp/common</text>
+</svg>
